@@ -36,6 +36,7 @@ import { GameModePage } from './pages/GameModePage'
 import { CveScannerPage } from './pages/CveScannerPage'
 import { ApplicationRiskPage } from './pages/ApplicationRiskPage'
 import { NetworkGuardPage } from './pages/NetworkGuardPage'
+import { NetworkIntelligencePage } from './pages/NetworkIntelligencePage'
 import { AboutPage } from './pages/AboutPage'
 import { CloudPage } from './pages/CloudPage'
 import { BreachMonitorPage } from './pages/BreachMonitorPage'
@@ -159,6 +160,7 @@ export function App() {
           <Route path="/cve" element={<CveScannerPage />} />
           <Route path="/app-risk" element={<ApplicationRiskPage />} />
           <Route path="/network-guard" element={<NetworkGuardPage />} />
+          <Route path="/network-intelligence" element={<NetworkIntelligencePage />} />
           <Route path="/game-mode" element={<GameModePage />} />
           <Route path="/performance" element={<PerformanceMonitorPage />} />
           <Route path="/uninstaller" element={<UninstallerPage />} />

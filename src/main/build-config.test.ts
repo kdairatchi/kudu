@@ -55,4 +55,10 @@ describe('electron-builder.yml', () => {
     // elevates when applying an update.
     expect(option('nsis', 'oneClick')).toBe('true')
   })
+
+  it('ships both x64 and ARM64 Linux artifacts', () => {
+    const linux = block('linux').join('\n')
+    expect(linux).toContain('x64')
+    expect(linux).toContain('arm64')
+  })
 })

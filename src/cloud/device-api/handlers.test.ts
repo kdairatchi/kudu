@@ -326,4 +326,12 @@ describe('device-api network events', () => {
     expect((res.body as { accepted: number }).accepted).toBe(2)
     expect((listNetworkEvents(store, deviceId).body as { count: number }).count).toBe(2)
   })
+
+  it('filters network telemetry to bounded metadata and strips control/content fields', () => {
+    const store = freshStore(); const { deviceId } = enrolledDevice(store)
+    submitNetworkEvents(store, deviceId, { events: [{ type: 'network\u0000event', subject: '203.0.113.1\u001b[31m', detail: 'ok\n', metadata: { observationId: 'obs-1', destination: '203.0.113.1', confidence: 0.8, password: 'secret', http_body: 'payload', nested: { cookie: 'x' } } }] })
+    const event = (listNetworkEvents(store, deviceId).body as { events: Array<{ type: string; subject: string; detail: string; metadata: Record<string, unknown> }> }).events[0]
+    expect(event.type).toBe('networkevent'); expect(event.subject).toBe('203.0.113.1[31m'); expect(event.detail).toBe('ok')
+    expect(event.metadata).toEqual({ observationId: 'obs-1', destination: '203.0.113.1', confidence: 0.8 })
+  })
 })

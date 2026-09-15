@@ -341,15 +341,32 @@ export function submitNetworkEvents(store: DeviceStore, deviceId: string, input:
   const events = raw.map((e) => {
     const r = (e ?? {}) as Record<string, unknown>
     return {
-      type: typeof r.type === 'string' ? r.type : '',
-      at: typeof r.at === 'string' ? r.at : undefined,
-      subject: typeof r.subject === 'string' ? r.subject : null,
-      detail: typeof r.detail === 'string' ? r.detail : null,
-      metadata: (r.metadata && typeof r.metadata === 'object') ? r.metadata as Record<string, unknown> : {},
+      type: safeTelemetryText(r.type, 80) || '',
+      at: safeTelemetryText(r.at, 64) || undefined,
+      subject: safeTelemetryText(r.subject, 512) || null,
+      detail: safeTelemetryText(r.detail, 512) || null,
+      metadata: sanitizeNetworkEventMetadata(r.metadata),
     }
   })
   const accepted = store.addNetworkEvents(deviceId, events)
   return { status: 202, body: { accepted } }
+}
+
+const NETWORK_EVENT_METADATA_KEYS = new Set(['observationId', 'destination', 'protocol', 'route', 'classification', 'confidence', 'source', 'freshness', 'application', 'policy', 'findingKind'])
+function safeTelemetryText(value: unknown, max: number): string | null {
+  if (typeof value !== 'string') return null
+  return value.replace(/[\u0000-\u001f\u007f]/g, '').slice(0, max)
+}
+function sanitizeNetworkEventMetadata(value: unknown): Record<string, unknown> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
+  const output: Record<string, unknown> = {}
+  for (const [key, raw] of Object.entries(value as Record<string, unknown>)) {
+    if (!NETWORK_EVENT_METADATA_KEYS.has(key)) continue
+    if (typeof raw === 'string') output[key] = safeTelemetryText(raw, 512)
+    else if (typeof raw === 'number' && Number.isFinite(raw)) output[key] = raw
+    else if (typeof raw === 'boolean') output[key] = raw
+  }
+  return output
 }
 
 export function listNetworkEvents(store: DeviceStore, deviceId?: string): HandlerResult {

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Bulwrk
+Comment=Local device security and network intelligence
+Exec=env BULWRK_GORI_SOCKET=/run/gori/observations.sock BULWRK_GORI_VERSION=1.0.0 /usr/bin/bulwrk
+Terminal=false
+Categories=Utility;Security;
+X-GNOME-Autostart-enabled=true

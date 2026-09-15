@@ -94,6 +94,7 @@ const navGroups: NavGroup[] = [
       {
         icon: Radar, labelKey: 'monitoring', path: '/monitoring',
         children: [
+          { icon: Activity, label: 'Network Intelligence', path: '/network-intelligence' },
           { icon: Radar, labelKey: 'threatMonitor', path: '/threat-monitor' },
           { icon: Bug, labelKey: 'cveScanner', path: '/cve' },
           { icon: Mail, labelKey: 'breachMonitor', path: '/breach-monitor' },

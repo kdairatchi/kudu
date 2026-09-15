@@ -20,6 +20,11 @@ import type { GeoipStatus } from '../../shared/geoip'
 import { cloudLog } from '../services/logger'
 import { getPlatform } from '../platform'
 import { refreshResolverBlocklist } from '../services/dns-blocklist-refresh'
+import { buildNetworkIntelligence, buildNetworkIntelligenceFromObservations } from '../services/network-intelligence-pipeline'
+import { drainConfiguredGoriObservations } from '../services/gori-observation-runtime'
+import { hostname } from 'node:os'
+import { existsSync, statSync } from 'node:fs'
+import { goriRuntimeConfigured } from '../services/gori-observation-runtime'
 
 /** Parse the resolver's bound port from its stats address (default 5353). */
 function currentResolverPort(): number {
@@ -115,6 +120,22 @@ export function registerNetworkGuardIpc(): void {
     }
     const indicators = sanitizeIndicators(indicatorsRaw)
     return buildConnectionOverview(connections, listeningPorts, processNames, indicators, Date.now(), loadRules(), lookupCountry)
+  })
+
+  ipcMain.handle(IPC.NETWORK_INTELLIGENCE_LIST, async (_e, indicatorsRaw?: unknown) => {
+    const platform = getPlatform()
+    const connections = await platform.network.getEstablishedConnections()
+    const pids = [...new Set(connections.map((c) => c.pid).filter((pid): pid is number => pid != null))]
+    const names = platform.network.getProcessNames ? await platform.network.getProcessNames(pids).catch(() => new Map<number, string>()) : new Map<number, string>()
+    const indicators = sanitizeIndicators(indicatorsRaw)
+    return [...buildNetworkIntelligence(connections, names, indicators, hostname()), ...buildNetworkIntelligenceFromObservations(drainConfiguredGoriObservations(), indicators)]
+  })
+
+  ipcMain.handle(IPC.NETWORK_GORI_STATUS, () => {
+    const socketPath = process.env.BULWRK_GORI_SOCKET || '/run/gori/observations.sock'
+    let socket = false
+    try { socket = existsSync(socketPath) && statSync(socketPath).isSocket() } catch { socket = false }
+    return { configured: Boolean(process.env.BULWRK_GORI_SOCKET), socketPath, socketAvailable: socket, runtimeStarted: goriRuntimeConfigured(), producerVersion: process.env.BULWRK_GORI_VERSION || '1.0.0' }
   })
 
   // ─── GeoIP (country lookup for country-based rules) ──────

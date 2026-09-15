@@ -174,6 +174,8 @@ export const IPC = {
   // Network Guard (local threat-indicator matching)
   NETWORK_GUARD_CHECK: 'network-guard:check',
   NETWORK_MONITOR_LIST: 'network-guard:monitor',
+  NETWORK_INTELLIGENCE_LIST: 'network-guard:intelligence',
+  NETWORK_GORI_STATUS: 'network-guard:gori-status',
   NETWORK_PORT_SCAN: 'network-guard:port-scan',
   DNS_RESOLVER_START: 'network-guard:dns-start',
   DNS_RESOLVER_STOP: 'network-guard:dns-stop',

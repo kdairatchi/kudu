@@ -18,6 +18,7 @@ import { deviceCommandAgent } from './services/device-command-agent'
 import { shouldDisableGpu, applyGpuFallbackSwitches, registerGpuCrashRecovery } from './services/gpu-fallback'
 import { runCli } from './cli'
 import { runDaemon } from './daemon'
+import { startConfiguredGoriRuntime, stopConfiguredGoriRuntime } from './services/gori-observation-runtime'
 
 // ─── Disable hardware acceleration ──────────────────────────
 // Must be called before app.whenReady().  On machines with incompatible
@@ -424,6 +425,7 @@ app.on('second-instance', () => {
 })
 
 app.whenReady().then(() => {
+  startConfiguredGoriRuntime()
   // On macOS, ensure the Dock icon is visible.  When relaunched as root
   // via osascript the binary is executed directly (not through `open` /
   // LaunchServices), so the Dock icon won't appear automatically.
@@ -553,6 +555,7 @@ app.on('before-quit', () => {
   stopScheduler()
   cloudAgent.stop()
   deviceCommandAgent.stop()
+  stopConfiguredGoriRuntime()
   // Kill any active child processes (reg.exe, cmd.exe, etc.) to prevent orphans
   killAllChildren()
 })

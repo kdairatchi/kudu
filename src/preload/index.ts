@@ -467,6 +467,10 @@ const api = {
     ipcRenderer.invoke(IPC.NETWORK_GUARD_CHECK, req),
   networkMonitorList: (indicators?: ThreatIndicator[]): Promise<ConnectionOverview> =>
     ipcRenderer.invoke(IPC.NETWORK_MONITOR_LIST, indicators),
+  networkIntelligenceList: (indicators?: ThreatIndicator[]): Promise<import('../shared/network-intelligence').NetworkIntelligenceRecord[]> =>
+    ipcRenderer.invoke(IPC.NETWORK_INTELLIGENCE_LIST, indicators),
+  goriStatus: (): Promise<{ configured: boolean; socketPath: string; socketAvailable: boolean; runtimeStarted: boolean; producerVersion: string }> =>
+    ipcRenderer.invoke(IPC.NETWORK_GORI_STATUS),
   networkPortScan: (req: { host?: string; ports?: string; timeoutMs?: number }): Promise<PortScanResult> =>
     ipcRenderer.invoke(IPC.NETWORK_PORT_SCAN, req),
   dnsResolverStart: (config?: Partial<DnsResolverConfig>): Promise<DnsResolverStats> =>

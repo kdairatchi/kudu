@@ -12,6 +12,9 @@
     "package:win": "electron-vite build && electron-builder --win",
     "package:mac": "electron-vite build && electron-builder --mac",
     "package:linux": "electron-vite build && electron-builder --linux",
+    "package:linux:arm64": "electron-vite build && electron-builder --linux --arm64",
+    "raspberry-pi:preflight": "node scripts/raspberry-pi-preflight.mjs",
+    "gori:fixture-smoke": "node scripts/gori-fixture-smoke.mjs",
     "package:all": "electron-vite build && electron-builder --win --mac --linux",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -65,16 +68,17 @@
     "@vitejs/plugin-react": "^5.1.4",
     "ajv": "^8.18.0",
     "conventional-changelog-cli": "^5.0.0",
-    "electron": "^41.3.0",
+    "electron": "^41.10.7",
     "electron-builder": "^26.8.1",
     "electron-vite": "^5.0.0",
     "patch-package": "^8.0.1",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
+    "react-is": "^19.3.0",
     "tailwindcss": "^4.2.1",
     "typescript": "^5.9.3",
     "vite": "^7.3.2",
-    "vitest": "^4.1.0"
+    "vitest": "^4.1.11"
   },
   "dependencies": {
     "@litko/yara-x": "^0.6.1",
@@ -87,11 +91,24 @@
     "lucide-react": "^0.577.0",
     "pusher-js": "^8.4.0",
     "react-i18next": "^17.0.8",
-    "react-router-dom": "^7.18.1",
+    "react-router-dom": "^7.18.4",
     "recharts": "^3.8.1",
     "sonner": "^2.0.7",
     "systeminformation": "^5.31.7",
     "tailwind-merge": "^3.6.0",
     "zustand": "^5.0.14"
+  },
+  "overrides": {
+    "tar": ">=7.5.21",
+    "js-yaml": ">=4.3.2",
+    "brace-expansion": ">=5.0.9",
+    "browserslist": ">=4.28.7",
+    "fast-uri": ">=3.1.6",
+    "nanoid": ">=3.3.18",
+    "postcss": ">=8.5.23",
+    "undici": ">=7.29.0",
+    "react-router": ">=7.18.4",
+    "@vitest/mocker": ">=4.1.11",
+    "@xmldom/xmldom": ">=0.8.15"
   }
 }

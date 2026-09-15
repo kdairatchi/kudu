@@ -25,6 +25,35 @@
 
 ---
 
+## Raspberry Pi media-box deployment
+
+Bulwrk supports Raspberry Pi 4 systems running 64-bit Raspberry Pi OS through
+the ARM64 Linux package. Build on the Pi so native modules such as
+`better-sqlite3` are compiled for its architecture:
+
+```sh
+npm ci
+npm run package:linux:arm64
+sudo apt install ./dist/Bulwrk-*-arm64.deb
+```
+
+For network intelligence, run the Gori observation producer locally and expose
+its newline-delimited JSON socket at `/run/gori/observations.sock`. Configure
+Bulwrk before launching the desktop UI:
+
+```sh
+export BULWRK_GORI_SOCKET=/run/gori/observations.sock
+export BULWRK_GORI_VERSION=1.0.0
+```
+
+The Network Intelligence page includes a **Gori setup** tab, preflight checks,
+socket status, and fixture smoke testing. Gori remains optional; Bulwrk's
+native observation path continues to work when it is absent.
+
+See [the Raspberry Pi deployment guide](docs/design/raspberry-pi-deployment.md)
+and [the Gori integration guide](docs/design/gori-integration.md).
+
+
 ## What Bulwrk is
 
 Bulwrk protects the devices in a home or small business from malware, unsafe apps,
